@@ -43,6 +43,20 @@ void writeRejected(const std::string& path, const std::vector<RejectedRecord>& r
     file << rejectedJson(rejected).dump(2) << '\n';
 }
 
+void atomicWriteJson(const std::string& path, const Json& json) {
+    if (path.empty()) return;
+    const std::filesystem::path output(path);
+    if (output.has_parent_path()) std::filesystem::create_directories(output.parent_path());
+    const auto temp = output.string() + ".tmp";
+    {
+        std::ofstream file(temp, std::ios::trunc);
+        if (!file) throw std::runtime_error("Unable to open temporary output file: " + temp);
+        file << json.dump(2) << '\n';
+        if (!file) throw std::runtime_error("Unable to write output file: " + temp);
+    }
+    std::filesystem::rename(temp, output);
+}
+
 Json sourceStatsJson(const std::vector<SourceStats>& stats) {
     Json::Array array;
     int total = 0;
@@ -144,8 +158,11 @@ Json DetectionPipeline::run(const InputSpec& input) const {
     object["window_count"] = static_cast<int>(windows.size());
     object["source_stats"] = sourceStatsJson(ingest.stats);
     object["rejected_events_path"] = input.rejectionOutputPath;
+    object["alerts_output_path"] = input.alertOutputPath;
     object["rule_catalog"] = rules_.toJson();
-    return object;
+    Json finalEnvelope = object;
+    atomicWriteJson(input.alertOutputPath, finalEnvelope);
+    return finalEnvelope;
 }
 
 } // namespace netsage

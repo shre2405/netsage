@@ -10,7 +10,7 @@ namespace {
 void usage() {
     std::cerr << "Usage: netsage --rules config/rules.json --netflow samples/netflow.jsonl "
                  "--dns samples/dns.jsonl --connections samples/connections.jsonl "
-                 "--baselines config/baseline_profiles.json\n";
+                 "--baselines config/baseline_profiles.json --alerts outputs/alerts.json\n";
 }
 
 std::string argValue(int argc, char** argv, const std::string& name) {
@@ -43,7 +43,8 @@ int main(int argc, char** argv) {
             argValue(argc, argv, "--dns"),
             argValue(argc, argv, "--connections"),
             argValue(argc, argv, "--baselines"),
-            argValue(argc, argv, "--rejected").empty() ? "outputs/rejected_events.json" : argValue(argc, argv, "--rejected")
+            argValue(argc, argv, "--rejected").empty() ? "outputs/rejected_events.json" : argValue(argc, argv, "--rejected"),
+            argValue(argc, argv, "--alerts").empty() ? "outputs/alerts.json" : argValue(argc, argv, "--alerts")
         };
 
         std::cout << pipeline.run(input).dump(2) << '\n';

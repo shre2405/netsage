@@ -52,14 +52,19 @@ ctest --test-dir build --output-on-failure
   --netflow samples/netflow.jsonl \
   --dns samples/dns.jsonl \
   --connections samples/connections.jsonl \
-  --rejected outputs/rejected_events.json
+  --rejected outputs/rejected_events.json \
+  --alerts outputs/alerts.json
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\build\netsage.exe --rules config\rules.json --baselines config\baseline_profiles.json --netflow samples\netflow.jsonl --dns samples\dns.jsonl --connections samples\connections.jsonl --rejected outputs\rejected_events.json
+.\build\netsage.exe --rules config\rules.json --baselines config\baseline_profiles.json --netflow samples\netflow.jsonl --dns samples\dns.jsonl --connections samples\connections.jsonl --rejected outputs\rejected_events.json --alerts outputs\alerts.json
 ```
+
+## Output Locations
+
+NetSage always prints the alert envelope to stdout. It also writes the exact same envelope to `outputs/alerts.json` by default using an atomic temp-file-and-rename write. Malformed JSONL and timestamp rejects are written to `outputs/rejected_events.json`. The `outputs` directory is created automatically when needed.
 
 ## Event Schema
 

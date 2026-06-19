@@ -14,6 +14,7 @@ struct InputSpec {
     std::string connectionPath;
     std::string baselineProfilePath;
     std::string rejectionOutputPath{"outputs/rejected_events.json"};
+    std::string alertOutputPath{"outputs/alerts.json"};
 };
 
 class DetectionPipeline {

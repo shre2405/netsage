@@ -1,0 +1,350 @@
+{
+  "alert_count": 4,
+  "alerts": [
+    {
+      "baseline_status": "available",
+      "confidence": 0.84,
+      "confidence_rationale": "Host exceeded p95 outbound profile with external destination novelty.",
+      "dedupe_key": "det.exfiltration.v2:NS-EXFIL-001:10.40.7.21:203.0.113.88",
+      "detector": "Data Exfiltration Detector",
+      "detector_id": "det.exfiltration.v2",
+      "entity": "10.40.7.21",
+      "entity_type": "host",
+      "finding_id": "NS-EXFIL-001:10.40.7.21:2026-06-18T13:00:00Z",
+      "mitre_tactic": "Exfiltration",
+      "mitre_technique": "T1041 - Exfiltration Over C2 Channel",
+      "recommended_action": "Validate the destination, inspect host process activity, and contain the asset if transfer is unauthorized.",
+      "related_event_ids": [
+        "nf-001",
+        "nf-002"
+      ],
+      "risk_factors": {
+        "allowlist_penalty": 0,
+        "anomaly_magnitude": 1,
+        "asset_criticality": 5,
+        "correlation_boost": 0,
+        "detector_reliability": 0.82,
+        "missing_baseline_penalty": 0,
+        "novelty": 0.75
+      },
+      "risk_score": 79,
+      "rule_id": "NS-EXFIL-001",
+      "rule_version": "2.0.0",
+      "schema": "netsage.finding.v2",
+      "severity": "high",
+      "structured_evidence": {
+        "baseline_p95_bytes_out": "400000",
+        "baseline_status": "available",
+        "bytes_out": "1830000",
+        "distinct_external_destinations": "1",
+        "unknown_asns": "1",
+        "unknown_countries": "0",
+        "unknown_destinations": "1",
+        "unknown_processes": "1"
+      },
+      "summary": "Outbound transfer exceeds host profile and includes destination novelty",
+      "window_end": "2026-06-18T13:05:00Z",
+      "window_start": "2026-06-18T13:00:00Z"
+    },
+    {
+      "baseline_status": "available",
+      "confidence": 0.82,
+      "confidence_rationale": "Source exceeded port and target fan-out thresholds with denied or failed connection context.",
+      "dedupe_key": "det.port_sweep.v2:NS-SWEEP-001:10.77.1.25:ports=6:targets=6",
+      "detector": "Port Sweep Detector",
+      "detector_id": "det.port_sweep.v2",
+      "entity": "10.77.1.25",
+      "entity_type": "host",
+      "finding_id": "NS-SWEEP-001:10.77.1.25:2026-06-18T13:10:00Z",
+      "mitre_tactic": "Discovery",
+      "mitre_technique": "T1046 - Network Service Discovery",
+      "recommended_action": "Confirm whether the source is an approved scanner; otherwise isolate and inspect for reconnaissance tooling.",
+      "related_event_ids": [
+        "conn-001",
+        "conn-002",
+        "conn-003",
+        "conn-004",
+        "conn-005",
+        "conn-006"
+      ],
+      "risk_factors": {
+        "allowlist_penalty": 0,
+        "anomaly_magnitude": 1,
+        "asset_criticality": 2,
+        "correlation_boost": 10,
+        "detector_reliability": 0.78,
+        "missing_baseline_penalty": 0,
+        "novelty": 1
+      },
+      "risk_score": 84,
+      "rule_id": "NS-SWEEP-001",
+      "rule_version": "2.0.0",
+      "schema": "netsage.finding.v2",
+      "severity": "high",
+      "structured_evidence": {
+        "baseline_normal_port_count": "2",
+        "baseline_status": "available",
+        "distinct_ports": "6",
+        "distinct_targets": "6",
+        "failure_ratio": "1.000000",
+        "unknown_ports": "4",
+        "unknown_targets": "6"
+      },
+      "summary": "High destination port and target fan-out with failed connection context",
+      "window_end": "2026-06-18T13:15:00Z",
+      "window_start": "2026-06-18T13:10:00Z"
+    },
+    {
+      "baseline_status": "available",
+      "confidence": 0.86,
+      "confidence_rationale": "Peer fan-out exceeded historical east-west profile on administrative services.",
+      "dedupe_key": "det.lateral_movement.v2:NS-LATERAL-001:10.77.1.25:peers=5:ports=5",
+      "detector": "Lateral Movement Detector",
+      "detector_id": "det.lateral_movement.v2",
+      "entity": "10.77.1.25",
+      "entity_type": "host",
+      "finding_id": "NS-LATERAL-001:10.77.1.25:2026-06-18T13:10:00Z",
+      "mitre_tactic": "Lateral Movement",
+      "mitre_technique": "T1021 - Remote Services",
+      "recommended_action": "Validate administrator activity, inspect authentication logs, and restrict east-west access for the source.",
+      "related_event_ids": [
+        "conn-001",
+        "conn-002",
+        "conn-003",
+        "conn-004",
+        "conn-005"
+      ],
+      "risk_factors": {
+        "allowlist_penalty": 0,
+        "anomaly_magnitude": 1,
+        "asset_criticality": 2,
+        "correlation_boost": 10,
+        "detector_reliability": 0.84,
+        "missing_baseline_penalty": 0,
+        "novelty": 1
+      },
+      "risk_score": 89,
+      "rule_id": "NS-LATERAL-001",
+      "rule_version": "2.0.0",
+      "schema": "netsage.finding.v2",
+      "severity": "critical",
+      "structured_evidence": {
+        "admin_ports": "5",
+        "baseline_normal_peer_count": "1",
+        "baseline_status": "available",
+        "internal_peers": "5",
+        "max_asset_criticality": "2",
+        "unknown_peers": "5",
+        "unknown_ports": "3"
+      },
+      "summary": "Internal source accessed multiple peers over administrative services",
+      "window_end": "2026-06-18T13:15:00Z",
+      "window_start": "2026-06-18T13:10:00Z"
+    },
+    {
+      "baseline_status": "available",
+      "confidence": 0.86,
+      "confidence_rationale": "Peer fan-out exceeded historical east-west profile on administrative services.",
+      "dedupe_key": "det.lateral_movement.v2:NS-LATERAL-001:10.9.8.77:peers=3:ports=1",
+      "detector": "Lateral Movement Detector",
+      "detector_id": "det.lateral_movement.v2",
+      "entity": "10.9.8.77",
+      "entity_type": "host",
+      "finding_id": "NS-LATERAL-001:10.9.8.77:2026-06-18T13:10:00Z",
+      "mitre_tactic": "Lateral Movement",
+      "mitre_technique": "T1021 - Remote Services",
+      "recommended_action": "Validate administrator activity, inspect authentication logs, and restrict east-west access for the source.",
+      "related_event_ids": [
+        "conn-007",
+        "conn-008",
+        "conn-009"
+      ],
+      "risk_factors": {
+        "allowlist_penalty": 0,
+        "anomaly_magnitude": 1,
+        "asset_criticality": 4,
+        "correlation_boost": 0,
+        "detector_reliability": 0.84,
+        "missing_baseline_penalty": 0,
+        "novelty": 1
+      },
+      "risk_score": 85,
+      "rule_id": "NS-LATERAL-001",
+      "rule_version": "2.0.0",
+      "schema": "netsage.finding.v2",
+      "severity": "critical",
+      "structured_evidence": {
+        "admin_ports": "1",
+        "baseline_normal_peer_count": "1",
+        "baseline_status": "available",
+        "internal_peers": "3",
+        "max_asset_criticality": "4",
+        "unknown_peers": "3",
+        "unknown_ports": "1"
+      },
+      "summary": "Internal source accessed multiple peers over administrative services",
+      "window_end": "2026-06-18T13:15:00Z",
+      "window_start": "2026-06-18T13:10:00Z"
+    }
+  ],
+  "alerts_output_path": "outputs\\alerts.json",
+  "event_count": 18,
+  "platform": "NetSage",
+  "rejected_events_path": "outputs\\rejected_events.json",
+  "rule_catalog": {
+    "risk": {
+      "allowlist_penalty": 35,
+      "correlation_boost": 10,
+      "criticality_weight": 16,
+      "magnitude_weight": 22,
+      "missing_baseline_penalty": 15,
+      "novelty_weight": 12,
+      "recurrence_weight": 6,
+      "reliability_weight": 14,
+      "severity_weight": 25
+    },
+    "rules": [
+      {
+        "allowlists": [
+          "10.40.7.250"
+        ],
+        "description": "Outbound transfer exceeds host baseline and includes novel destinations.",
+        "detector": "exfiltration",
+        "detector_reliability": 0.82,
+        "enabled": true,
+        "mitre_tactic": "Exfiltration",
+        "mitre_technique": "T1041 - Exfiltration Over C2 Channel",
+        "owner": "Detection Engineering",
+        "recommended_action": "Validate the destination, inspect host process activity, and contain the asset if transfer is unauthorized.",
+        "rule_id": "NS-EXFIL-001",
+        "rule_version": "2.0.0",
+        "severity": "high",
+        "tags": [
+          "network",
+          "exfiltration",
+          "baseline"
+        ],
+        "thresholds": {
+          "min_bytes_out": 1000000,
+          "novel_dst_ratio": 0.5,
+          "p95_multiplier": 2
+        }
+      },
+      {
+        "allowlists": [
+          "198.51.100.200"
+        ],
+        "description": "Repeated low-jitter outbound connections to a stable external endpoint.",
+        "detector": "beaconing",
+        "detector_reliability": 0.76,
+        "enabled": true,
+        "mitre_tactic": "Command and Control",
+        "mitre_technique": "T1071 - Application Layer Protocol",
+        "owner": "Detection Engineering",
+        "recommended_action": "Review endpoint process and DNS history, then block or sinkhole the destination if malicious.",
+        "rule_id": "NS-BEACON-001",
+        "rule_version": "2.0.0",
+        "severity": "medium",
+        "tags": [
+          "network",
+          "c2",
+          "periodicity"
+        ],
+        "thresholds": {
+          "max_jitter_seconds": 8,
+          "min_connections": 4,
+          "min_mean_interval_seconds": 20
+        }
+      },
+      {
+        "allowlists": [
+          "10.77.1.200"
+        ],
+        "description": "Source contacts many destination ports or hosts in a short time window with failure context.",
+        "detector": "port_sweep",
+        "detector_reliability": 0.78,
+        "enabled": true,
+        "mitre_tactic": "Discovery",
+        "mitre_technique": "T1046 - Network Service Discovery",
+        "owner": "Detection Engineering",
+        "recommended_action": "Confirm whether the source is an approved scanner; otherwise isolate and inspect for reconnaissance tooling.",
+        "rule_id": "NS-SWEEP-001",
+        "rule_version": "2.0.0",
+        "severity": "high",
+        "tags": [
+          "network",
+          "reconnaissance"
+        ],
+        "thresholds": {
+          "min_distinct_ports": 6,
+          "min_distinct_targets": 3,
+          "min_failure_ratio": 0.3
+        }
+      },
+      {
+        "allowlists": [
+          "10.9.8.10"
+        ],
+        "description": "Internal source reaches multiple peers over administrative services with peer rarity.",
+        "detector": "lateral_movement",
+        "detector_reliability": 0.84,
+        "enabled": true,
+        "mitre_tactic": "Lateral Movement",
+        "mitre_technique": "T1021 - Remote Services",
+        "owner": "Detection Engineering",
+        "recommended_action": "Validate administrator activity, inspect authentication logs, and restrict east-west access for the source.",
+        "rule_id": "NS-LATERAL-001",
+        "rule_version": "2.0.0",
+        "severity": "critical",
+        "tags": [
+          "network",
+          "east-west",
+          "admin-services"
+        ],
+        "thresholds": {
+          "admin_port_ceiling": 1024,
+          "min_internal_targets": 3,
+          "peer_rarity_ratio": 1.5
+        }
+      }
+    ],
+    "slide_seconds": 300,
+    "window_seconds": 300
+  },
+  "schema": "netsage.alert_envelope.v2",
+  "source_stats": {
+    "rejected_records": 1,
+    "sources": [
+      {
+        "event_type": "netflow",
+        "json_rejected_records": 1,
+        "normalization_rejected_records": 0,
+        "rejected_records": 1,
+        "source_file": "samples\\netflow.jsonl",
+        "total_records": 7,
+        "valid_records": 6
+      },
+      {
+        "event_type": "dns",
+        "json_rejected_records": 0,
+        "normalization_rejected_records": 0,
+        "rejected_records": 0,
+        "source_file": "samples\\dns.jsonl",
+        "total_records": 3,
+        "valid_records": 3
+      },
+      {
+        "event_type": "connection",
+        "json_rejected_records": 0,
+        "normalization_rejected_records": 0,
+        "rejected_records": 0,
+        "source_file": "samples\\connections.jsonl",
+        "total_records": 9,
+        "valid_records": 9
+      }
+    ],
+    "total_records": 19,
+    "valid_records": 18
+  },
+  "window_count": 3
+}

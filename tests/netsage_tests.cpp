@@ -188,8 +188,24 @@ int main() {
             overlapRules.windowSeconds = 300;
             overlapRules.slideSeconds = 60;
             netsage::DetectionPipeline pipeline(overlapRules);
-            auto envelope = pipeline.run(netsage::InputSpec{"work/test_overlap.jsonl", "", "", fixturePath("config/baseline_profiles.json"), "work/rejected_overlap.json"});
+            auto envelope = pipeline.run(netsage::InputSpec{"work/test_overlap.jsonl", "", "", fixturePath("config/baseline_profiles.json"), "work/rejected_overlap.json", "work/alerts_overlap.json"});
             require(static_cast<int>(envelope.at("alert_count").asNumber()) == 1, "overlapping windows should suppress duplicate findings");
+        }
+
+        {
+            std::ofstream file("work/test_alert_persistence.jsonl");
+            file << "{\"event_id\":\"pa-1\",\"timestamp\":\"2026-06-18T13:00:00Z\",\"src_ip\":\"10.40.7.21\",\"dst_ip\":\"203.0.113.88\",\"dst_port\":443,\"bytes_out\":950000,\"asset_criticality\":5,\"asn\":\"AS64500\",\"geo_country\":\"US\",\"process_name\":\"curl\"}\n";
+            file << "{\"event_id\":\"pa-2\",\"timestamp\":\"2026-06-18T13:01:00Z\",\"src_ip\":\"10.40.7.21\",\"dst_ip\":\"203.0.113.88\",\"dst_port\":443,\"bytes_out\":900000,\"asset_criticality\":5,\"asn\":\"AS64500\",\"geo_country\":\"US\",\"process_name\":\"curl\"}\n";
+            file.close();
+            netsage::DetectionPipeline pipeline(rules);
+            const std::string alertsPath = "work/alerts_persistence.json";
+            auto envelope = pipeline.run(netsage::InputSpec{"work/test_alert_persistence.jsonl", "", "", fixturePath("config/baseline_profiles.json"), "work/rejected_persistence.json", alertsPath});
+            require(std::filesystem::exists(alertsPath), "alerts.json should be created");
+            std::ifstream persistedFile(alertsPath);
+            std::string persistedText((std::istreambuf_iterator<char>(persistedFile)), std::istreambuf_iterator<char>());
+            auto persisted = netsage::Json::parse(persistedText);
+            require(persisted.at("schema").asString() == envelope.at("schema").asString(), "persisted alert schema should match stdout envelope schema");
+            require(static_cast<int>(persisted.at("alert_count").asNumber()) == static_cast<int>(envelope.at("alert_count").asNumber()), "persisted alert count should match envelope");
         }
 
         std::cout << "NetSage v3 tests passed\n";
