@@ -1,0 +1,97 @@
+{
+  "window_seconds": 300,
+  "slide_seconds": 300,
+  "rules": [
+    {
+      "rule_id": "NS-EXFIL-001",
+      "rule_version": "2.0.0",
+      "enabled": true,
+      "detector": "exfiltration",
+      "severity": "high",
+      "description": "Outbound transfer exceeds host baseline and includes novel destinations.",
+      "recommended_action": "Validate the destination, inspect host process activity, and contain the asset if transfer is unauthorized.",
+      "mitre_tactic": "Exfiltration",
+      "mitre_technique": "T1041 - Exfiltration Over C2 Channel",
+      "detector_reliability": 0.82,
+      "thresholds": {
+        "p95_multiplier": 2,
+        "min_bytes_out": 1000000,
+        "novel_dst_ratio": 0.5
+      },
+      "allowlists": ["10.40.7.250"],
+      "owner": "Detection Engineering",
+      "tags": ["network", "exfiltration", "baseline"]
+    },
+    {
+      "rule_id": "NS-BEACON-001",
+      "rule_version": "2.0.0",
+      "enabled": true,
+      "detector": "beaconing",
+      "severity": "medium",
+      "description": "Repeated low-jitter outbound connections to a stable external endpoint.",
+      "recommended_action": "Review endpoint process and DNS history, then block or sinkhole the destination if malicious.",
+      "mitre_tactic": "Command and Control",
+      "mitre_technique": "T1071 - Application Layer Protocol",
+      "detector_reliability": 0.76,
+      "thresholds": {
+        "min_connections": 4,
+        "max_jitter_seconds": 8,
+        "min_mean_interval_seconds": 20
+      },
+      "allowlists": ["198.51.100.200"],
+      "owner": "Detection Engineering",
+      "tags": ["network", "c2", "periodicity"]
+    },
+    {
+      "rule_id": "NS-SWEEP-001",
+      "rule_version": "2.0.0",
+      "enabled": true,
+      "detector": "port_sweep",
+      "severity": "high",
+      "description": "Source contacts many destination ports or hosts in a short time window with failure context.",
+      "recommended_action": "Confirm whether the source is an approved scanner; otherwise isolate and inspect for reconnaissance tooling.",
+      "mitre_tactic": "Discovery",
+      "mitre_technique": "T1046 - Network Service Discovery",
+      "detector_reliability": 0.78,
+      "thresholds": {
+        "min_distinct_ports": 6,
+        "min_distinct_targets": 3,
+        "min_failure_ratio": 0.3
+      },
+      "allowlists": ["10.77.1.200"],
+      "owner": "Detection Engineering",
+      "tags": ["network", "reconnaissance"]
+    },
+    {
+      "rule_id": "NS-LATERAL-001",
+      "rule_version": "2.0.0",
+      "enabled": true,
+      "detector": "lateral_movement",
+      "severity": "critical",
+      "description": "Internal source reaches multiple peers over administrative services with peer rarity.",
+      "recommended_action": "Validate administrator activity, inspect authentication logs, and restrict east-west access for the source.",
+      "mitre_tactic": "Lateral Movement",
+      "mitre_technique": "T1021 - Remote Services",
+      "detector_reliability": 0.84,
+      "thresholds": {
+        "min_internal_targets": 3,
+        "admin_port_ceiling": 1024,
+        "peer_rarity_ratio": 1.5
+      },
+      "allowlists": ["10.9.8.10"],
+      "owner": "Detection Engineering",
+      "tags": ["network", "east-west", "admin-services"]
+    }
+  ],
+  "risk": {
+    "severity_weight": 25,
+    "magnitude_weight": 22,
+    "criticality_weight": 16,
+    "reliability_weight": 14,
+    "novelty_weight": 12,
+    "recurrence_weight": 6,
+    "correlation_boost": 10,
+    "allowlist_penalty": 35,
+    "missing_baseline_penalty": 15
+  }
+}

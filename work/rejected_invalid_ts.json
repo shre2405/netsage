@@ -1,0 +1,11 @@
+{
+  "rejected_records": [
+    {
+      "line_number": 2,
+      "raw": "{\"dst_ip\":\"203.0.113.2\",\"event_id\":\"bad-ts\",\"src_ip\":\"10.1.1.2\",\"timestamp\":\"2026-06-18T13:00:00BAD\"}",
+      "reason": "Invalid or missing timestamp",
+      "source_file": "work/test_invalid_timestamp.jsonl"
+    }
+  ],
+  "schema": "netsage.rejected_events.v1"
+}

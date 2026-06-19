@@ -1,0 +1,2 @@
+{"event_id":"ov-1","timestamp":"2026-06-18T13:00:00Z","src_ip":"10.40.7.21","dst_ip":"203.0.113.88","dst_port":443,"bytes_out":950000,"asset_criticality":5,"asn":"AS64500","geo_country":"US","process_name":"curl"}
+{"event_id":"ov-2","timestamp":"2026-06-18T13:01:00Z","src_ip":"10.40.7.21","dst_ip":"203.0.113.88","dst_port":443,"bytes_out":900000,"asset_criticality":5,"asn":"AS64500","geo_country":"US","process_name":"curl"}

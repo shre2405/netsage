@@ -1,0 +1,24 @@
+name: NetSage CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Smoke run
+        run: ./build/netsage --rules config/rules.json --netflow samples/netflow.jsonl --dns samples/dns.jsonl --connections samples/connections.jsonl --baselines config/baseline_profiles.json --rejected outputs/rejected_events.json

@@ -1,0 +1,11 @@
+{
+  "rejected_records": [
+    {
+      "line_number": 7,
+      "raw": "{\"event_id\":\"bad-json\"",
+      "reason": "Expected JSON delimiter",
+      "source_file": "samples\\netflow.jsonl"
+    }
+  ],
+  "schema": "netsage.rejected_events.v1"
+}
